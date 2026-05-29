@@ -1,0 +1,468 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="traffic_city">
+
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system"        name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system"  name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-contact-system"        name="gz::sim::systems::Contact"/>
+    <plugin filename="gz-sim-sensors-system"        name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system"            name="gz::sim::systems::Imu"/>
+
+    <scene>
+      <sky><clouds><speed>12</speed></clouds></sky>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.53 0.81 0.98 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 100 0 0.4 0.4</pose>
+      <diffuse>1.0 0.98 0.9 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- ── GROUND / ROAD ── -->
+    <model name="ground_grass">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>200 200</size></plane></geometry></collision>
+        <visual name="v"><geometry><plane><normal>0 0 1</normal><size>200 200</size></plane></geometry>
+          <material><ambient>0.15 0.35 0.1 1</ambient><diffuse>0.2 0.45 0.12 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="road_surface">
+      <static>true</static><pose>0 0 0.001 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>120 10 0.001</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>120 10 0.001</size></box></geometry>
+          <material><ambient>0.18 0.18 0.18 1</ambient><diffuse>0.22 0.22 0.22 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Sidewalks -->
+    <model name="sidewalk_left"><static>true</static><pose>0 7 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>120 4 0.1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>120 4 0.1</size></box></geometry>
+          <material><ambient>0.7 0.7 0.68 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="sidewalk_right"><static>true</static><pose>0 -7 0.05 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>120 4 0.1</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>120 4 0.1</size></box></geometry>
+          <material><ambient>0.7 0.7 0.68 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Curbs -->
+    <model name="curb_left"><static>true</static><pose>0 5.15 0.07 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>120 0.3 0.14</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>120 0.3 0.14</size></box></geometry>
+          <material><ambient>0.6 0.6 0.58 1</ambient><diffuse>0.65 0.65 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="curb_right"><static>true</static><pose>0 -5.15 0.07 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>120 0.3 0.14</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>120 0.3 0.14</size></box></geometry>
+          <material><ambient>0.6 0.6 0.58 1</ambient><diffuse>0.65 0.65 0.62 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Lane markings - center dashes -->
+    <model name="cl1"><static>true</static><pose>-50 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl2"><static>true</static><pose>-43 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl3"><static>true</static><pose>-36 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl4"><static>true</static><pose>-29 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl5"><static>true</static><pose>-14 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl6"><static>true</static><pose>-7  0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl7"><static>true</static><pose> 7  0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl8"><static>true</static><pose> 14 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl9"><static>true</static><pose> 25 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl10"><static>true</static><pose>32 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl11"><static>true</static><pose>39 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="cl12"><static>true</static><pose>46 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>3 0.15 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+
+    <!-- Edge lines -->
+    <model name="edge_left"><static>true</static><pose>0 4.7 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>120 0.12 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="edge_right"><static>true</static><pose>0 -4.7 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>120 0.12 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+
+    <!-- ── ZEBRA CROSSING at X=0 ── -->
+    <model name="zs1"><static>true</static><pose> 0.0 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>1.2 10 0.001</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual></link></model>
+    <model name="zs2"><static>true</static><pose> 2.2 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>1.2 10 0.001</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual></link></model>
+    <model name="zs3"><static>true</static><pose>-2.2 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>1.2 10 0.001</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual></link></model>
+    <model name="zs4"><static>true</static><pose> 4.4 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>1.2 10 0.001</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual></link></model>
+    <model name="zs5"><static>true</static><pose>-4.4 0 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>1.2 10 0.001</size></box></geometry><material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual></link></model>
+
+    <!-- Stop lines -->
+    <model name="stop_out"><static>true</static><pose>-6.5 -2.5 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>0.3 5 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+    <model name="stop_in"><static>true</static><pose>6.5 2.5 0.003 0 0 0</pose><link name="l"><visual name="v"><geometry><box><size>0.3 5 0.001</size></box></geometry><material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual></link></model>
+
+    <!-- ── TRAFFIC LIGHT (outbound side) ──
+         Named models so ROS node can change emissive via /world/.../model/.../visual command -->
+
+    <!-- Outbound traffic light pole -->
+    <model name="tl_outbound">
+      <static>true</static>
+      <pose>-8 -5.5 0 0 0 0</pose>
+      <link name="base_link">
+        <visual name="pole">
+          <pose>0 0 2.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.07</radius><length>5.0</length></cylinder></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material>
+        </visual>
+        <visual name="arm">
+          <pose>0 3.5 4.9 0 1.5708 0</pose>
+          <geometry><cylinder><radius>0.06</radius><length>7.0</length></cylinder></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material>
+        </visual>
+        <visual name="housing">
+          <pose>0 3.5 4.3 0 0 0</pose>
+          <geometry><box><size>0.5 0.5 1.4</size></box></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material>
+        </visual>
+        <!-- RED light - starts ON -->
+        <visual name="red_light">
+          <pose>0 3.5 4.9 0 0 0</pose>
+          <geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material>
+            <ambient>0.3 0.0 0.0 1</ambient>
+            <diffuse>0.5 0.0 0.0 1</diffuse>
+            <emissive>0.0 0.0 0.0 1</emissive>
+          </material>
+        </visual>
+        <!-- YELLOW light -->
+        <visual name="yellow_light">
+          <pose>0 3.5 4.5 0 0 0</pose>
+          <geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material>
+            <ambient>0.3 0.2 0.0 1</ambient>
+            <diffuse>0.5 0.3 0.0 1</diffuse>
+            <emissive>0.0 0.0 0.0 1</emissive>
+          </material>
+        </visual>
+        <!-- GREEN light - starts ON (emissive) -->
+        <visual name="green_light">
+          <pose>0 3.5 4.1 0 0 0</pose>
+          <geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material>
+            <ambient>0.0 0.5 0.0 1</ambient>
+            <diffuse>0.0 0.8 0.0 1</diffuse>
+            <emissive>0.0 1.0 0.0 1</emissive>
+          </material>
+        </visual>
+        <collision name="c"><pose>0 0 2.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.07</radius><length>5.0</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Inbound traffic light pole (mirror) -->
+    <model name="tl_inbound">
+      <static>true</static>
+      <pose>8 5.5 0 0 0 3.14159</pose>
+      <link name="base_link">
+        <visual name="pole">
+          <pose>0 0 2.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.07</radius><length>5.0</length></cylinder></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material>
+        </visual>
+        <visual name="arm">
+          <pose>0 3.5 4.9 0 1.5708 0</pose>
+          <geometry><cylinder><radius>0.06</radius><length>7.0</length></cylinder></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material>
+        </visual>
+        <visual name="housing">
+          <pose>0 3.5 4.3 0 0 0</pose>
+          <geometry><box><size>0.5 0.5 1.4</size></box></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.12 0.12 0.12 1</diffuse></material>
+        </visual>
+        <visual name="red_light">
+          <pose>0 3.5 4.9 0 0 0</pose>
+          <geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.3 0.0 0.0 1</ambient><diffuse>0.5 0.0 0.0 1</diffuse><emissive>0.0 0.0 0.0 1</emissive></material>
+        </visual>
+        <visual name="yellow_light">
+          <pose>0 3.5 4.5 0 0 0</pose>
+          <geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.3 0.2 0.0 1</ambient><diffuse>0.5 0.3 0.0 1</diffuse><emissive>0.0 0.0 0.0 1</emissive></material>
+        </visual>
+        <visual name="green_light">
+          <pose>0 3.5 4.1 0 0 0</pose>
+          <geometry><sphere><radius>0.15</radius></sphere></geometry>
+          <material><ambient>0.0 0.5 0.0 1</ambient><diffuse>0.0 0.8 0.0 1</diffuse><emissive>0.0 1.0 0.0 1</emissive></material>
+        </visual>
+        <collision name="c"><pose>0 0 2.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.07</radius><length>5.0</length></cylinder></geometry>
+        </collision>
+      </link>
+    </model>
+
+    <!-- Speed limit signs -->
+    <model name="sign_speed_L"><static>true</static><pose>-40 6.5 0 0 0 0</pose>
+      <link name="l">
+        <visual name="pole"><pose>0 0 1.5 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material></visual>
+        <visual name="face"><pose>0 0 3.2 0 0 0</pose><geometry><cylinder><radius>0.35</radius><length>0.06</length></cylinder></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+        <visual name="ring"><pose>0 0 3.21 0 0 0</pose><geometry><cylinder><radius>0.37</radius><length>0.04</length></cylinder></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.95 0.05 0.05 1</diffuse></material></visual>
+        <collision name="c"><pose>0 0 1.5 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>3.0</length></cylinder></geometry></collision>
+      </link>
+    </model>
+    <model name="sign_speed_R"><static>true</static><pose>40 6.5 0 0 0 0</pose>
+      <link name="l">
+        <visual name="pole"><pose>0 0 1.5 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material></visual>
+        <visual name="face"><pose>0 0 3.2 0 0 0</pose><geometry><cylinder><radius>0.35</radius><length>0.06</length></cylinder></geometry>
+          <material><ambient>1 1 1 1</ambient><diffuse>1 1 1 1</diffuse></material></visual>
+        <visual name="ring"><pose>0 0 3.21 0 0 0</pose><geometry><cylinder><radius>0.37</radius><length>0.04</length></cylinder></geometry>
+          <material><ambient>0.9 0.05 0.05 1</ambient><diffuse>0.95 0.05 0.05 1</diffuse></material></visual>
+        <collision name="c"><pose>0 0 1.5 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>3.0</length></cylinder></geometry></collision>
+      </link>
+    </model>
+
+    <!-- Crossing warning diamond sign -->
+    <model name="sign_crossing"><static>true</static><pose>-12 6.5 0 0 0 0</pose>
+      <link name="l">
+        <visual name="pole"><pose>0 0 1.5 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material></visual>
+        <visual name="sign"><pose>0 0 3.2 0 0 0.785</pose><geometry><box><size>0.55 0.55 0.05</size></box></geometry>
+          <material><ambient>0.95 0.75 0.0 1</ambient><diffuse>1.0 0.8 0.0 1</diffuse></material></visual>
+        <collision name="c"><pose>0 0 1.5 0 0 0</pose><geometry><cylinder><radius>0.05</radius><length>3.0</length></cylinder></geometry></collision>
+      </link>
+    </model>
+
+    <!-- ── BUILDINGS ── -->
+    <model name="building_A"><static>true</static><pose>-35 13 0 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><pose>0 0 5 0 0 0</pose><geometry><box><size>18 12 10</size></box></geometry></collision>
+        <visual name="v"><pose>0 0 5 0 0 0</pose><geometry><box><size>18 12 10</size></box></geometry>
+          <material><ambient>0.75 0.7 0.62 1</ambient><diffuse>0.8 0.75 0.65 1</diffuse></material></visual>
+        <visual name="w1"><pose>-5 -6.1 7 0 0 0</pose><geometry><box><size>2 0.1 1.5</size></box></geometry>
+          <material><ambient>0.4 0.55 0.7 1</ambient><diffuse>0.45 0.6 0.75 1</diffuse><emissive>0.15 0.25 0.4 1</emissive></material></visual>
+        <visual name="w2"><pose> 0 -6.1 7 0 0 0</pose><geometry><box><size>2 0.1 1.5</size></box></geometry>
+          <material><ambient>0.4 0.55 0.7 1</ambient><diffuse>0.45 0.6 0.75 1</diffuse><emissive>0.15 0.25 0.4 1</emissive></material></visual>
+        <visual name="w3"><pose> 5 -6.1 7 0 0 0</pose><geometry><box><size>2 0.1 1.5</size></box></geometry>
+          <material><ambient>0.4 0.55 0.7 1</ambient><diffuse>0.45 0.6 0.75 1</diffuse><emissive>0.15 0.25 0.4 1</emissive></material></visual>
+        <visual name="w4"><pose>-5 -6.1 4 0 0 0</pose><geometry><box><size>2 0.1 1.5</size></box></geometry>
+          <material><ambient>0.4 0.55 0.7 1</ambient><diffuse>0.45 0.6 0.75 1</diffuse><emissive>0.08 0.12 0.2 1</emissive></material></visual>
+        <visual name="roof"><pose>0 0 10.15 0 0 0</pose><geometry><box><size>18.2 12.2 0.3</size></box></geometry>
+          <material><ambient>0.45 0.42 0.38 1</ambient><diffuse>0.5 0.47 0.42 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <model name="building_B"><static>true</static><pose>20 -13 0 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><pose>0 0 7 0 0 0</pose><geometry><box><size>20 10 14</size></box></geometry></collision>
+        <visual name="v"><pose>0 0 7 0 0 0</pose><geometry><box><size>20 10 14</size></box></geometry>
+          <material><ambient>0.65 0.68 0.72 1</ambient><diffuse>0.7 0.73 0.78 1</diffuse></material></visual>
+        <visual name="w1"><pose>-6 5.1 10 0 0 0</pose><geometry><box><size>2.5 0.1 2</size></box></geometry>
+          <material><ambient>0.4 0.55 0.7 1</ambient><diffuse>0.45 0.6 0.75 1</diffuse><emissive>0.15 0.28 0.45 1</emissive></material></visual>
+        <visual name="w2"><pose>-1 5.1 10 0 0 0</pose><geometry><box><size>2.5 0.1 2</size></box></geometry>
+          <material><ambient>0.4 0.55 0.7 1</ambient><diffuse>0.45 0.6 0.75 1</diffuse><emissive>0.15 0.28 0.45 1</emissive></material></visual>
+        <visual name="w3"><pose> 4 5.1 10 0 0 0</pose><geometry><box><size>2.5 0.1 2</size></box></geometry>
+          <material><ambient>0.4 0.55 0.7 1</ambient><diffuse>0.45 0.6 0.75 1</diffuse><emissive>0.15 0.28 0.45 1</emissive></material></visual>
+        <visual name="roof"><pose>0 0 14.2 0 0 0</pose><geometry><box><size>20.2 10.2 0.4</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Destination building with orange delivery pad -->
+    <model name="building_dest"><static>true</static><pose>48 -13 0 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><pose>0 0 4 0 0 0</pose><geometry><box><size>16 10 8</size></box></geometry></collision>
+        <visual name="v"><pose>0 0 4 0 0 0</pose><geometry><box><size>16 10 8</size></box></geometry>
+          <material><ambient>0.7 0.62 0.55 1</ambient><diffuse>0.75 0.67 0.6 1</diffuse></material></visual>
+        <visual name="door"><pose>0 -5.1 1.5 0 0 0</pose><geometry><box><size>1.8 0.1 3</size></box></geometry>
+          <material><ambient>0.3 0.2 0.1 1</ambient><diffuse>0.35 0.25 0.15 1</diffuse></material></visual>
+        <visual name="roof"><pose>0 0 8.2 0 0 0</pose><geometry><box><size>16.2 10.2 0.4</size></box></geometry>
+          <material><ambient>0.5 0.35 0.2 1</ambient><diffuse>0.55 0.4 0.25 1</diffuse></material></visual>
+        <!-- Delivery pad on ground -->
+        <visual name="pad"><pose>0 -6.5 0.005 0 0 0</pose><geometry><box><size>4 2.5 0.001</size></box></geometry>
+          <material><ambient>0.9 0.55 0.0 1</ambient><diffuse>1.0 0.6 0.0 1</diffuse><emissive>0.3 0.2 0.0 1</emissive></material></visual>
+      </link>
+    </model>
+
+    <model name="building_D"><static>true</static><pose>30 13 0 0 0 0</pose>
+      <link name="l">
+        <collision name="c"><pose>0 0 6 0 0 0</pose><geometry><box><size>14 10 12</size></box></geometry></collision>
+        <visual name="v"><pose>0 0 6 0 0 0</pose><geometry><box><size>14 10 12</size></box></geometry>
+          <material><ambient>0.68 0.72 0.65 1</ambient><diffuse>0.72 0.78 0.7 1</diffuse></material></visual>
+        <visual name="roof"><pose>0 0 12.2 0 0 0</pose><geometry><box><size>14.2 10.2 0.4</size></box></geometry>
+          <material><ambient>0.3 0.3 0.28 1</ambient><diffuse>0.35 0.35 0.32 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- ── STREET LAMPS ── -->
+    <model name="lamp_L1"><static>true</static><pose>-40 5.5 0 0 0 0</pose><link name="l">
+      <visual name="pole"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry><material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+      <visual name="lamp"><pose>0.6 0 5.95 0 0 0</pose><geometry><sphere><radius>0.12</radius></sphere></geometry><material><ambient>1 0.95 0.8 1</ambient><diffuse>1 1 0.85 1</diffuse><emissive>0.9 0.85 0.6 1</emissive></material></visual>
+      <collision name="c"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry></collision>
+    </link></model>
+    <model name="lamp_L2"><static>true</static><pose>-15 5.5 0 0 0 0</pose><link name="l">
+      <visual name="pole"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry><material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+      <visual name="lamp"><pose>0.6 0 5.95 0 0 0</pose><geometry><sphere><radius>0.12</radius></sphere></geometry><material><ambient>1 0.95 0.8 1</ambient><diffuse>1 1 0.85 1</diffuse><emissive>0.9 0.85 0.6 1</emissive></material></visual>
+      <collision name="c"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry></collision>
+    </link></model>
+    <model name="lamp_L3"><static>true</static><pose>15 5.5 0 0 0 0</pose><link name="l">
+      <visual name="pole"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry><material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+      <visual name="lamp"><pose>0.6 0 5.95 0 0 0</pose><geometry><sphere><radius>0.12</radius></sphere></geometry><material><ambient>1 0.95 0.8 1</ambient><diffuse>1 1 0.85 1</diffuse><emissive>0.9 0.85 0.6 1</emissive></material></visual>
+      <collision name="c"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry></collision>
+    </link></model>
+    <model name="lamp_L4"><static>true</static><pose>40 5.5 0 0 0 0</pose><link name="l">
+      <visual name="pole"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry><material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+      <visual name="lamp"><pose>0.6 0 5.95 0 0 0</pose><geometry><sphere><radius>0.12</radius></sphere></geometry><material><ambient>1 0.95 0.8 1</ambient><diffuse>1 1 0.85 1</diffuse><emissive>0.9 0.85 0.6 1</emissive></material></visual>
+      <collision name="c"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry></collision>
+    </link></model>
+    <model name="lamp_R1"><static>true</static><pose>-40 -5.5 0 0 0 0</pose><link name="l">
+      <visual name="pole"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry><material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+      <visual name="lamp"><pose>-0.6 0 5.95 0 0 0</pose><geometry><sphere><radius>0.12</radius></sphere></geometry><material><ambient>1 0.95 0.8 1</ambient><diffuse>1 1 0.85 1</diffuse><emissive>0.9 0.85 0.6 1</emissive></material></visual>
+      <collision name="c"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry></collision>
+    </link></model>
+    <model name="lamp_R2"><static>true</static><pose>-15 -5.5 0 0 0 0</pose><link name="l">
+      <visual name="pole"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry><material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+      <visual name="lamp"><pose>-0.6 0 5.95 0 0 0</pose><geometry><sphere><radius>0.12</radius></sphere></geometry><material><ambient>1 0.95 0.8 1</ambient><diffuse>1 1 0.85 1</diffuse><emissive>0.9 0.85 0.6 1</emissive></material></visual>
+      <collision name="c"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry></collision>
+    </link></model>
+    <model name="lamp_R3"><static>true</static><pose>15 -5.5 0 0 0 0</pose><link name="l">
+      <visual name="pole"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry><material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+      <visual name="lamp"><pose>-0.6 0 5.95 0 0 0</pose><geometry><sphere><radius>0.12</radius></sphere></geometry><material><ambient>1 0.95 0.8 1</ambient><diffuse>1 1 0.85 1</diffuse><emissive>0.9 0.85 0.6 1</emissive></material></visual>
+      <collision name="c"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry></collision>
+    </link></model>
+    <model name="lamp_R4"><static>true</static><pose>40 -5.5 0 0 0 0</pose><link name="l">
+      <visual name="pole"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry><material><ambient>0.4 0.4 0.4 1</ambient><diffuse>0.45 0.45 0.45 1</diffuse></material></visual>
+      <visual name="lamp"><pose>-0.6 0 5.95 0 0 0</pose><geometry><sphere><radius>0.12</radius></sphere></geometry><material><ambient>1 0.95 0.8 1</ambient><diffuse>1 1 0.85 1</diffuse><emissive>0.9 0.85 0.6 1</emissive></material></visual>
+      <collision name="c"><pose>0 0 3 0 0 0</pose><geometry><cylinder><radius>0.06</radius><length>6</length></cylinder></geometry></collision>
+    </link></model>
+
+    <!-- Trees -->
+    <model name="tree_1"><static>true</static><pose>-45 8 0 0 0 0</pose><link name="l">
+      <visual name="trunk"><pose>0 0 1.2 0 0 0</pose><geometry><cylinder><radius>0.22</radius><length>2.4</length></cylinder></geometry><material><ambient>0.3 0.2 0.1 1</ambient><diffuse>0.35 0.22 0.12 1</diffuse></material></visual>
+      <visual name="canopy"><pose>0 0 4 0 0 0</pose><geometry><sphere><radius>2.8</radius></sphere></geometry><material><ambient>0.1 0.4 0.08 1</ambient><diffuse>0.12 0.45 0.1 1</diffuse></material></visual>
+      <collision name="c"><pose>0 0 1.2 0 0 0</pose><geometry><cylinder><radius>0.22</radius><length>2.4</length></cylinder></geometry></collision>
+    </link></model>
+    <model name="tree_2"><static>true</static><pose>-20 8.5 0 0 0 0</pose><link name="l">
+      <visual name="trunk"><pose>0 0 1.3 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>2.6</length></cylinder></geometry><material><ambient>0.3 0.2 0.1 1</ambient><diffuse>0.35 0.22 0.12 1</diffuse></material></visual>
+      <visual name="canopy"><pose>0 0 4.2 0 0 0</pose><geometry><sphere><radius>3.0</radius></sphere></geometry><material><ambient>0.08 0.38 0.06 1</ambient><diffuse>0.1 0.42 0.08 1</diffuse></material></visual>
+      <collision name="c"><pose>0 0 1.3 0 0 0</pose><geometry><cylinder><radius>0.18</radius><length>2.6</length></cylinder></geometry></collision>
+    </link></model>
+    <model name="tree_3"><static>true</static><pose>25 8 0 0 0 0</pose><link name="l">
+      <visual name="trunk"><pose>0 0 1.1 0 0 0</pose><geometry><cylinder><radius>0.24</radius><length>2.2</length></cylinder></geometry><material><ambient>0.3 0.2 0.1 1</ambient><diffuse>0.35 0.22 0.12 1</diffuse></material></visual>
+      <visual name="canopy"><pose>0 0 3.8 0 0 0</pose><geometry><sphere><radius>2.5</radius></sphere></geometry><material><ambient>0.12 0.42 0.09 1</ambient><diffuse>0.14 0.48 0.11 1</diffuse></material></visual>
+      <collision name="c"><pose>0 0 1.1 0 0 0</pose><geometry><cylinder><radius>0.24</radius><length>2.2</length></cylinder></geometry></collision>
+    </link></model>
+    <model name="tree_4"><static>true</static><pose>45 8.5 0 0 0 0</pose><link name="l">
+      <visual name="trunk"><pose>0 0 1.2 0 0 0</pose><geometry><cylinder><radius>0.2</radius><length>2.4</length></cylinder></geometry><material><ambient>0.3 0.2 0.1 1</ambient><diffuse>0.35 0.22 0.12 1</diffuse></material></visual>
+      <visual name="canopy"><pose>0 0 4.0 0 0 0</pose><geometry><sphere><radius>2.7</radius></sphere></geometry><material><ambient>0.09 0.36 0.07 1</ambient><diffuse>0.11 0.4 0.09 1</diffuse></material></visual>
+      <collision name="c"><pose>0 0 1.2 0 0 0</pose><geometry><cylinder><radius>0.2</radius><length>2.4</length></cylinder></geometry></collision>
+    </link></model>
+
+    <!-- Benches -->
+    <model name="bench_1"><static>true</static><pose>-25 6.5 0.3 0 0 0</pose>
+      <link name="l"><visual name="s"><geometry><box><size>1.5 0.4 0.1</size></box></geometry>
+        <material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.45 0.3 0.15 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>1.5 0.4 0.3</size></box></geometry></collision>
+      </link>
+    </model>
+    <model name="bench_2"><static>true</static><pose>10 6.5 0.3 0 0 0</pose>
+      <link name="l"><visual name="s"><geometry><box><size>1.5 0.4 0.1</size></box></geometry>
+        <material><ambient>0.4 0.25 0.1 1</ambient><diffuse>0.45 0.3 0.15 1</diffuse></material></visual>
+        <collision name="c"><geometry><box><size>1.5 0.4 0.3</size></box></geometry></collision>
+      </link>
+    </model>
+
+    <!-- ── PEDESTRIANS  (Z=1.0 so feet are on ground) ── -->
+    <actor name="pedestrian_1">
+      <pose>0 -5.0 1.0 0 0 1.5708</pose>
+      <skin>
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walking">
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>true</loop>
+        <delay_start>2.0</delay_start>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="walking">
+          <waypoint><time>0</time><pose>0 -5.0 1.0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>6</time><pose>0  5.0 1.0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>8</time><pose>0  5.0 1.0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>14</time><pose>0 -5.0 1.0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>16</time><pose>0 -5.0 1.0 0 0 1.5708</pose></waypoint>
+        </trajectory>
+      </script>
+    </actor>
+
+    <actor name="pedestrian_2">
+      <pose>2 5.0 1.0 0 0 -1.5708</pose>
+      <skin>
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walking">
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>true</loop>
+        <delay_start>8.0</delay_start>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="walking">
+          <waypoint><time>0</time><pose>2  5.0 1.0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>6</time><pose>2 -5.0 1.0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>8</time><pose>2 -5.0 1.0 0 0  1.5708</pose></waypoint>
+          <waypoint><time>14</time><pose>2  5.0 1.0 0 0  1.5708</pose></waypoint>
+          <waypoint><time>16</time><pose>2  5.0 1.0 0 0 -1.5708</pose></waypoint>
+        </trajectory>
+      </script>
+    </actor>
+
+    <actor name="pedestrian_3">
+      <pose>-2 -5.0 1.0 0 0 1.5708</pose>
+      <skin>
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <scale>1.0</scale>
+      </skin>
+      <animation name="walking">
+        <filename>https://fuel.gazebosim.org/1.0/Mingfei/models/actor/tip/files/meshes/walk.dae</filename>
+        <interpolate_x>true</interpolate_x>
+      </animation>
+      <script>
+        <loop>true</loop>
+        <delay_start>14.0</delay_start>
+        <auto_start>true</auto_start>
+        <trajectory id="0" type="walking">
+          <waypoint><time>0</time><pose>-2 -5.0 1.0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>6</time><pose>-2  5.0 1.0 0 0 1.5708</pose></waypoint>
+          <waypoint><time>8</time><pose>-2  5.0 1.0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>14</time><pose>-2 -5.0 1.0 0 0 -1.5708</pose></waypoint>
+          <waypoint><time>16</time><pose>-2 -5.0 1.0 0 0 1.5708</pose></waypoint>
+        </trajectory>
+      </script>
+    </actor>
+
+  </world>
+</sdf>
